@@ -1013,18 +1013,42 @@ function Processo() {
 }
 
 /**
- * Card de plano: nome e chamada, sem lista de itens — a diferença entre as
- * duas formas de pagamento é explicada no atendimento, não na página.
+ * Card de plano: nome, lista do que está incluso e chamada.
  *
  * O visual é o dos cards antigos: fundo bordô em degradê, borda e botão dourados.
  */
+const ITENS_PLANO = [
+  "Relatório consultivo mensal",
+  "Diagnóstico inicial e reunião de alinhamento",
+  "Apuração dos impostos",
+  "Folha de pagamento e pró-labore",
+  "Auditoria mensal de classificação fiscal",
+  "Controle de férias e prazos de contratos de funcionários",
+  "Demonstração do Resultado gerencial",
+  "Acompanhamento de faturamento e alíquota efetiva",
+  "Entrega das obrigações acessórias",
+  "Atendimento consultivo",
+  "Onboarding Premium 360º",
+  "Admissão e rescisão de funcionários",
+];
+
 function PlanCard({ name, origem }: { name: string; origem: OrigemCta }) {
   return (
     <div className="plan-card reveal flex flex-col rounded-[22px] border border-gold bg-linear-to-br from-wine-900 to-[#7C1638] p-10 text-white shadow-[0_26px_50px_rgba(74,13,34,0.35)]">
       <h3 className="font-display text-[28px] font-bold text-white">{name}</h3>
+      <ul className="mt-6 flex flex-col gap-2.5 text-[15px] leading-snug text-white/90">
+        {ITENS_PLANO.map((item) => (
+          <li key={item} className="flex items-start gap-2.5">
+            <span aria-hidden className="mt-px shrink-0 font-bold text-gold">
+              ✓
+            </span>
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
       <CtaFormulario
         origem={origem}
-        className="mt-10 w-full rounded-full border-2 border-gold bg-gold px-6 py-3 font-display text-[15px] font-bold text-wine-950 transition-colors hover:border-gold-dark hover:bg-gold-dark"
+        className="mt-8 w-full rounded-full border-2 border-gold bg-gold px-6 py-3 font-display text-[15px] font-bold text-wine-950 transition-colors hover:border-gold-dark hover:bg-gold-dark"
       >
         Começar agora
       </CtaFormulario>
