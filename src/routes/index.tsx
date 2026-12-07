@@ -195,41 +195,6 @@ const processo = [
   },
 ];
 
-const bronzeItems = [
-  "Relatório consultivo mensal",
-  "Diagnóstico inicial e reunião de alinhamento",
-  "Apuração dos impostos",
-  "Folha de pagamento e pró-labore",
-  "Auditoria mensal de classificação fiscal",
-  "Controle de férias e prazos de contratos de funcionários",
-  "Demonstração do Resultado gerencial",
-  "Acompanhamento de faturamento e alíquota efetiva",
-  "Entrega das obrigações acessórias",
-  "Atendimento consultivo",
-  "Onboarding Premium 360º",
-  "Admissão e rescisão de funcionários",
-];
-
-const prataItems = [
-  "Planejamento tributário inicial",
-  "Conciliação de extrato bancário",
-  "Imposto de Renda de Pessoa Física (1 pessoa)",
-  "Gestão de benefícios (vale-refeição, vale-alimentação e vale-transporte)",
-  "Controle de negativas federais e trabalhistas",
-];
-
-const ouroItems = [
-  "Planejamento tributário estratégico anual",
-  "Consultoria revisional semestral",
-  "Consultoria em precificação anual",
-  "Imposto de Renda de Pessoa Física (2 pessoas)",
-  "1 alteração de contrato social anual",
-  "Demonstração do Resultado do Exercício",
-  "Gestão de indicadores do Departamento Pessoal",
-  "Fechamento do ponto",
-  "Assistente de inteligência artificial personalizado",
-];
-
 const faqs = [
   {
     q: "Posso trocar de contador sem problema?",
@@ -1048,113 +1013,39 @@ function Processo() {
 }
 
 /**
- * Cor do metal de cada plano, usada na faixa do topo do card.
- * Escolhidas dessaturadas de propósito: metal vivo brigaria com o bordô
- * da marca, que continua sendo a cor dos ✓ e do botão.
+ * Card de plano: nome e chamada, sem lista de itens — a diferença entre as
+ * duas formas de pagamento é explicada no atendimento, não na página.
+ *
+ * O visual é o dos cards antigos: fundo bordô em degradê, borda e botão dourados.
  */
-const coresPlano: Record<string, string> = {
-  Bronze: "#A9673B",
-  Prata: "#9AA3A9",
-  Ouro: "#C4A02C",
-};
-
-/**
- * O plano nasce em destaque (bordô, borda e botão dourados) e sem animação: com
- * um plano só não há o que comparar. Se MOSTRAR_TODOS_OS_PLANOS voltar a ser
- * true, os três cards aparecem todos assim — nesse caso vale rever o destaque.
- */
-function PlanCard({
-  name,
-  subtitle,
-  items,
-  origem,
-  cta,
-  largo = false,
-}: {
-  name: string;
-  subtitle: string;
-  items: string[];
-  origem: OrigemCta;
-  cta: string;
-  /** Plano único: lista em duas colunas para o card largo não ficar comprido. */
-  largo?: boolean;
-}) {
-  const cor = coresPlano[name] ?? "#7C1638";
+function PlanCard({ name, origem }: { name: string; origem: OrigemCta }) {
   return (
-    <div
-      className="plan-card reveal flex flex-col rounded-[22px] border border-gold border-t-[4px] bg-linear-to-br from-wine-900 to-[#7C1638] p-8 text-white shadow-[0_26px_50px_rgba(74,13,34,0.35)]"
-      style={{ borderTopColor: cor }}
-    >
-      <h3 className="flex items-center gap-3 font-display text-[28px] font-bold text-white">
-        <span aria-hidden className="h-3 w-3 shrink-0 rounded-full" style={{ backgroundColor: cor }} />
-        {name}
-      </h3>
-      <p className="mt-2 text-[18px] italic text-white/78">
-        {subtitle}
-      </p>
-      <ul className={`mt-6 flex-1 ${largo ? "grid gap-x-10 gap-y-3 sm:grid-cols-2" : "space-y-3"}`}>
-        {items.map((it) => (
-          <li
-            key={it}
-            className="flex gap-3 text-[18px] leading-relaxed text-white/92"
-          >
-            <span className="shrink-0 font-bold text-gold">✓</span>
-            <span>{it}</span>
-          </li>
-        ))}
-      </ul>
+    <div className="plan-card reveal flex flex-col rounded-[22px] border border-gold bg-linear-to-br from-wine-900 to-[#7C1638] p-10 text-white shadow-[0_26px_50px_rgba(74,13,34,0.35)]">
+      <h3 className="font-display text-[28px] font-bold text-white">{name}</h3>
       <CtaFormulario
         origem={origem}
-        className="mt-8 w-full rounded-full border-2 border-gold bg-gold px-6 py-3 font-display text-[15px] font-bold text-wine-950 transition-colors hover:border-gold-dark hover:bg-gold-dark"
+        className="mt-10 w-full rounded-full border-2 border-gold bg-gold px-6 py-3 font-display text-[15px] font-bold text-wine-950 transition-colors hover:border-gold-dark hover:bg-gold-dark"
       >
-        {cta}
+        Começar agora
       </CtaFormulario>
     </div>
   );
 }
-
-/**
- * Decisão do comercial (12/11/2026): a Almore passa a oferecer um único plano,
- * o Bronze, como padrão.
- *
- * Prata e Ouro NÃO foram apagados: seguem definidos acima (prataItems,
- * ouroItems) e voltam à página trocando esta constante para `true` — a grade
- * volta a três colunas sozinha.
- */
-const MOSTRAR_TODOS_OS_PLANOS = false;
 
 function Planos() {
   return (
     <section id="planos" className="ancora bg-surface px-5 py-24 sm:py-28">
       <div className="mx-auto max-w-6xl">
         <CabecalhoSecao
-          eyebrow={MOSTRAR_TODOS_OS_PLANOS ? "PLANOS" : "NOSSO PLANO"}
-          sub={
-            MOSTRAR_TODOS_OS_PLANOS
-              ? "Planos para cada etapa da sua empresa. Cada um inclui tudo do anterior — e acrescenta mais."
-              : "Atendimento essencial e completo, do diagnóstico inicial ao relatório consultivo mensal."
-          }
+          eyebrow="PLANOS"
+          sub="Atendimento essencial e completo, do diagnóstico inicial ao relatório consultivo mensal."
         >
-          {MOSTRAR_TODOS_OS_PLANOS ? "Escolha o plano ideal para você" : "Um plano completo para a sua empresa"}
+          Escolha o plano ideal para você
         </CabecalhoSecao>
-        {MOSTRAR_TODOS_OS_PLANOS ? (
-          <div className="grid items-stretch gap-6 md:grid-cols-3">
-            <PlanCard name="Bronze" subtitle="Nosso atendimento essencial e completo." items={bronzeItems} origem="plano-bronze" cta="Começar agora" />
-            <PlanCard name="Prata" subtitle="Inclui tudo do Bronze, e acrescenta:" items={prataItems} origem="plano-prata" cta="Começar agora" />
-            <PlanCard name="Ouro" subtitle="Inclui tudo do Prata, e acrescenta:" items={ouroItems} origem="plano-ouro" cta="Falar com especialista" />
-          </div>
-        ) : (
-          <div className="mx-auto max-w-[820px]">
-            <PlanCard
-              name="Bronze"
-              subtitle="Nosso atendimento essencial e completo."
-              items={bronzeItems}
-              origem="plano-bronze"
-              cta="Começar agora"
-              largo
-            />
-          </div>
-        )}
+        <div className="mx-auto grid max-w-[880px] items-stretch gap-6 md:grid-cols-2">
+          <PlanCard name="Pré-pago" origem="plano-pre" />
+          <PlanCard name="Pós-pago" origem="plano-pos" />
+        </div>
         <p className="reveal mt-8 text-center text-[16px] text-gray-deep">
           * Valores sujeitos a ajuste conforme complexidade e regime tributário. Solicite uma proposta personalizada.
         </p>

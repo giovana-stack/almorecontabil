@@ -28,9 +28,8 @@ const IDS_DE_CLIQUE = ["gclid", "gbraid", "wbraid", "fbclid", "msclkid", "ttclid
 /** Qual botão da home originou o clique. Vira utm_content. */
 export type OrigemCta =
   | "hero"
-  | "plano-bronze"
-  | "plano-prata"
-  | "plano-ouro"
+  | "plano-pre"
+  | "plano-pos"
   | "solucao-abertura"
   | "solucao-mensal"
   | "solucao-troca"
