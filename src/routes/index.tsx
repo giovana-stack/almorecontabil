@@ -1013,9 +1013,9 @@ function Processo() {
 }
 
 /**
- * Card de plano: nome, lista do que está incluso e chamada.
+ * Card único de plano: lista do que está incluso e as duas formas de pagamento.
  *
- * O visual é o dos cards antigos: fundo bordô em degradê, borda e botão dourados.
+ * O visual é o dos cards antigos: fundo bordô em degradê, borda e botões dourados.
  */
 const ITENS_PLANO = [
   "Relatório consultivo mensal",
@@ -1032,30 +1032,6 @@ const ITENS_PLANO = [
   "Admissão e rescisão de funcionários",
 ];
 
-function PlanCard({ name, origem }: { name: string; origem: OrigemCta }) {
-  return (
-    <div className="plan-card reveal flex flex-col rounded-[22px] border border-gold bg-linear-to-br from-wine-900 to-[#7C1638] p-10 text-white shadow-[0_26px_50px_rgba(74,13,34,0.35)]">
-      <h3 className="font-display text-[28px] font-bold text-white">{name}</h3>
-      <ul className="mt-6 flex flex-col gap-2.5 text-[15px] leading-snug text-white/90">
-        {ITENS_PLANO.map((item) => (
-          <li key={item} className="flex items-start gap-2.5">
-            <span aria-hidden className="mt-px shrink-0 font-bold text-gold">
-              ✓
-            </span>
-            <span>{item}</span>
-          </li>
-        ))}
-      </ul>
-      <CtaFormulario
-        origem={origem}
-        className="mt-8 w-full rounded-full border-2 border-gold bg-gold px-6 py-3 font-display text-[15px] font-bold text-wine-950 transition-colors hover:border-gold-dark hover:bg-gold-dark"
-      >
-        Começar agora
-      </CtaFormulario>
-    </div>
-  );
-}
-
 function Planos() {
   return (
     <section id="planos" className="ancora bg-surface px-5 py-24 sm:py-28">
@@ -1066,9 +1042,43 @@ function Planos() {
         >
           Escolha o plano ideal para você
         </CabecalhoSecao>
-        <div className="mx-auto grid max-w-[880px] items-stretch gap-6 md:grid-cols-2">
-          <PlanCard name="Pré-pago" origem="plano-pre" />
-          <PlanCard name="Pós-pago" origem="plano-pos" />
+        <div className="plan-card reveal mx-auto max-w-[860px] rounded-[22px] border border-gold bg-linear-to-br from-wine-900 to-[#7C1638] p-8 text-white shadow-[0_26px_50px_rgba(74,13,34,0.35)] sm:p-12">
+          <h3 className="font-display text-[26px] font-bold text-white sm:text-[30px]">
+            Tudo o que está incluso
+          </h3>
+          <div className="mt-7 grid gap-x-10 gap-y-3 text-[15px] leading-snug text-white/90 sm:grid-cols-2">
+            {[ITENS_PLANO.slice(0, 6), ITENS_PLANO.slice(6)].map((coluna, i) => (
+              <ul key={i} className="flex flex-col gap-3">
+                {coluna.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <span aria-hidden className="mt-px shrink-0 font-bold text-gold">
+                      ✓
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+          <div className="mt-9 border-t border-white/20 pt-7">
+            <p className="font-display text-[13px] font-bold tracking-[0.18em] text-gold uppercase">
+              Escolha a forma de pagamento
+            </p>
+            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+              <CtaFormulario
+                origem="plano-pre"
+                className="w-full rounded-full border-2 border-gold bg-gold px-6 py-3 text-center font-display text-[15px] font-bold text-wine-950 transition-colors hover:border-gold-dark hover:bg-gold-dark"
+              >
+                Pré-pago
+              </CtaFormulario>
+              <CtaFormulario
+                origem="plano-pos"
+                className="w-full rounded-full border-2 border-gold bg-gold px-6 py-3 text-center font-display text-[15px] font-bold text-wine-950 transition-colors hover:border-gold-dark hover:bg-gold-dark"
+              >
+                Pós-pago
+              </CtaFormulario>
+            </div>
+          </div>
         </div>
         <p className="reveal mt-8 text-center text-[16px] text-gray-deep">
           * Valores sujeitos a ajuste conforme complexidade e regime tributário. Solicite uma proposta personalizada.
